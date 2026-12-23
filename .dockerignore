@@ -1,0 +1,11 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.env*
+runs
+dist
+build
+*.npz
+*.log
+.pytest_cache

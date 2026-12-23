@@ -1,0 +1,17 @@
+/configs/
+/report/
+/runs/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+*.py[cod]
+*.npz
+*.mov
+*.mp4
+*.pem
+*.key
+build/
+dist/

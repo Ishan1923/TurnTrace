@@ -1,0 +1,28 @@
+x-build: &build
+  context: .
+  args:
+    GIT_SHA: ${GIT_SHA:-}
+    GIT_DIRTY: ${GIT_DIRTY:-}
+services:
+  experiment:
+    build:
+      <<: *build
+      target: experiment
+    user: "${RUN_UID:-1000}:${RUN_GID:-1000}"
+    volumes:
+      - ./runs:/runs
+      - ./configs:/app/configs:ro
+  test:
+    profiles: [test]
+    build:
+      <<: *build
+      target: test
+  api:
+    profiles: [api]
+    build:
+      <<: *build
+      target: api
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./runs:/runs:ro

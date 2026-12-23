@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe | RL Viewer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #20262d;
+      background: #f5f6f8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 20px; }
+    main { max-width: 480px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -.04em; }
+    #connection { color: #666f7c; font-size: .78rem; text-align: right; }
+    #connection.live { color: #237449; }
+    .meta { display: flex; gap: 24px; margin: 24px 0 16px; }
+    .meta > div { flex: 1; }
+    .label { color: #68717d; font-size: .76rem; font-weight: 600; }
+    .value { font-size: 1.4rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .players { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .player {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px; border: 1px solid #d9dde2; border-radius: 10px;
+      background: #e9ebee; color: #59616c;
+    }
+    .player.active { background: #e3f5e9; color: #17643c; border-color: #67b889; }
+    .mark { display: grid; place-items: center; width: 36px; height: 36px;
+      flex-shrink: 0; background: #ffffffb5; border-radius: 7px; font-size: 1.4rem; font-weight: 700; }
+    .player-name { font-weight: 650; font-size: .9rem; }
+    .player-status { font-size: .75rem; margin-top: 2px; }
+    #board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      max-width: 360px; margin: 24px auto 10px; }
+    .cell { position: relative; display: grid; place-items: center; aspect-ratio: 1;
+      background: white; border: 1px solid #d9dde2; border-radius: 10px;
+      font-size: clamp(2rem, 12vw, 3rem); font-weight: 650; color: #20262d; }
+    .cell.latest { border: 2px solid #33915b; background: #edf9f0; }
+    .cell.previous { border: 2px dashed #a4adb9; }
+    .cell-index { position: absolute; top: 7px; left: 9px; font-size: .7rem;
+      font-weight: 500; color: #87909a; }
+    .legend { display: flex; justify-content: center; gap: 20px; color: #68717d; font-size: .75rem; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; border: 2px solid #33915b; background: #edf9f0; }
+    .swatch.prev { border: 2px dashed #a4adb9; background: white; }
+    #game-status { margin: 20px 0 12px; text-align: center; font-size: .9rem; color: #59616c; }
+    .actions { background: white; border: 1px solid #d9dde2; border-radius: 10px; }
+    .action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; font-size: .85rem; }
+    .action-row + .action-row { border-top: 1px solid #edf0f2; }
+    .action-row .label { font-size: .82rem; }
+    .action-value { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+    @media (max-width: 380px) { body { padding: 24px 12px; } .player { gap: 8px; padding: 9px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tic-Tac-Toe</h1>
+    <span id="connection" role="status">Waiting for server</span>
+  </header>
+
+  <div class="meta">
+    <div><div class="label">Episode</div><div class="value" id="episode">—</div></div>
+    <div><div class="label">Move</div><div class="value" id="move">—</div></div>
+  </div>
+
+  <div class="players">
+    <div class="player" id="player-1">
+      <div class="mark">X</div>
+      <div><div class="player-name">Agent 1</div><div class="player-status">Waiting</div></div>
+    </div>
+    <div class="player" id="player-0">
+      <div class="mark">O</div>
+      <div><div class="player-name">Agent 2</div><div class="player-status">Waiting</div></div>
+    </div>
+  </div>
+
+  <div id="board" role="group" aria-label="Current board"></div>
+  <div class="legend">
+    <span><i class="swatch"></i>Current action</span>
+    <span><i class="swatch prev"></i>Previous action</span>
+  </div>
+  <div id="game-status" role="status">Waiting for a game</div>
+
+  <div class="actions">
+    <div class="action-row"><span class="label">Current action</span><span class="action-value" id="current-action">—</span></div>
+    <div class="action-row"><span class="label">Previous action</span><span class="action-value" id="previous-action">—</span></div>
+  </div>
+</main>
+
+<script>
+  // Expected full-state JSON sent as an SSE "message":
+  // {
+  //   "episode": 12, "move": 3,
+  //   "board": [1, 0, -1, -1, 1, -1, -1, -1, -1],
+  //   "current_player": 0, "done": false, "reward": 0,
+  //   "current_action": {"player": 1, "pos": 4},
+  //   "previous_action": {"player": 0, "pos": 1}
+  // }
+  // Board: -1 = empty, 1 = X (Agent 1), 0 = O (Agent 2).
+  // current_player is the NEXT player to act (null if the game ended).
+  // Actions are the last two attempted moves, or null when unavailable.
+  // Optionally set action.legal = false to display an illegal move.
+  // Use one monotonically increasing episode sequence per run.
+  // Send move 0 and null actions at the start of an episode.
+
+  const byId = id => document.getElementById(id);
+  const symbols = { "-1": "", 1: "X", 0: "O" };
+  const names = { 1: "Agent 1", 0: "Agent 2" };
+  let latest = null;
+  const cells = Array.from({ length: 9 }, (_, i) => {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    const index = document.createElement("span");
+    index.className = "cell-index";
+    index.textContent = i;
+    const mark = document.createElement("span");
+    cell.append(index, mark);
+    cell.setAttribute("aria-label", `Cell ${i}, empty`);
+    byId("board").append(cell);
+    return { cell, mark };
+  });
+
+  function actionText(action) {
+    if (!action || !Object.hasOwn(names, action.player) || !Number.isInteger(action.pos)) return "—";
+    return `${names[action.player]} (${symbols[action.player]}) → ${action.pos}${action.legal === false ? " · Illegal" : ""}`;
+  }
+
+  function highlightPosition(action) {
+    return action && action.legal !== false && Number.isInteger(action.pos)
+      && action.pos >= 0 && action.pos < 9 ? action.pos : -1;
+  }
+
+  // Public rendering function; also callable directly for local testing.
+  function updateState(snapshot) {
+    if (!snapshot || !Number.isSafeInteger(snapshot.episode) || snapshot.episode < 0
+      || !Number.isSafeInteger(snapshot.move) || snapshot.move < 0
+      || !Array.isArray(snapshot.board) || snapshot.board.length !== 9
+      || !snapshot.board.every(v => [-1, 0, 1].includes(v))
+      || typeof snapshot.done !== "boolean"
+      || (!snapshot.done && ![0, 1].includes(snapshot.current_player))) return false;
+
+    // Ignore stale or duplicate snapshots, regardless of arrival order.
+    if (latest && latest.run_id === snapshot.run_id && (snapshot.episode < latest.episode ||
+      (snapshot.episode === latest.episode && snapshot.move <= latest.move))) return false;
+
+    latest = { run_id: snapshot.run_id, episode: snapshot.episode, move: snapshot.move };
+    byId("episode").textContent = snapshot.episode;
+    byId("move").textContent = snapshot.move;
+
+    const current = highlightPosition(snapshot.current_action);
+    const previous = highlightPosition(snapshot.previous_action);
+    cells.forEach(({ cell, mark }, i) => {
+      mark.textContent = symbols[snapshot.board[i]];
+      cell.classList.toggle("latest", i === current);
+      cell.classList.toggle("previous", i === previous && i !== current);
+      cell.setAttribute("aria-label", `Cell ${i}, ${mark.textContent || "empty"}`);
+    });
+
+    for (const player of [1, 0]) {
+      const active = !snapshot.done && snapshot.current_player === player;
+      const panel = byId(`player-${player}`);
+      panel.classList.toggle("active", active);
+      panel.querySelector(".player-status").textContent =
+        snapshot.done ? "Finished" : active ? "Current turn" : "Waiting";
+    }
+
+    byId("current-action").textContent = actionText(snapshot.current_action);
+    byId("previous-action").textContent = actionText(snapshot.previous_action);
+    byId("game-status").textContent = snapshot.done
+      ? (typeof snapshot.reward === "number" ? `Episode finished · Reward: ${snapshot.reward}` : "Episode finished")
+      : `${names[snapshot.current_player]}'s turn`;
+    return true;
+  }
+  window.updateState = updateState;
+
+  // FastAPI should serve this file and an SSE endpoint at /tictactoe/events.
+  // SSE frames contain: data: <JSON snapshot> followed by two newlines.
+  // EventSource handles reconnects automatically. The renderer is read-only.
+  if (["http:", "https:"].includes(location.protocol)) {
+    const url = new URL("/tictactoe/events", location.origin);
+    const run = new URLSearchParams(location.search).get("run_id");
+    if (run) url.searchParams.set("run_id", run);
+    const events = new EventSource(url);
+    events.onopen = () => {
+      byId("connection").textContent = "Connected";
+      byId("connection").classList.add("live");
+    };
+    events.onmessage = event => {
+      try { updateState(JSON.parse(event.data)); }
+      catch (error) { console.warn("Invalid state snapshot", error); }
+    };
+    events.onerror = () => {
+      byId("connection").textContent = "Reconnecting…";
+      byId("connection").classList.remove("live");
+    };
+  } else {
+    byId("connection").textContent = "Offline preview";
+  }
+</script>
+</body>
+</html>

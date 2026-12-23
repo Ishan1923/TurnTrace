@@ -1,0 +1,13 @@
+from typing import Protocol
+
+import numpy as np
+
+
+class PolicyModel(Protocol):
+    def forward(self, inputs: list[int] | np.ndarray) -> np.ndarray: ...
+
+
+class TrainableModel(PolicyModel, Protocol):
+    def zero_grad(self) -> None: ...
+    def backward(self, gradients: np.ndarray) -> np.ndarray: ...
+    def update_weights(self, learning_rate: float) -> None: ...
