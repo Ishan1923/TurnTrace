@@ -1,8 +1,8 @@
 # Games RL
 
 This source distribution excludes local experiment configurations, reports,
-checkpoints, and recordings. Create your own TOML files under configs/ to use
-the training and search examples. Some regression tests and the Docker build
+checkpoints, and recordings. Copy [template.toml](template.toml) into `configs/`
+and follow the [configuration guide](help.md) for training and search examples. Some regression tests and the Docker build
 expect config files at the paths shown below.
 
 Run from the repository root with Python 3.15.2 and uv 0.13.7.
