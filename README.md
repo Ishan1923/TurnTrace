@@ -1,8 +1,8 @@
-# Turntrace
+# TurnTrace
 
 *Train, replay, and inspect reinforcement learning agents from scratch.*
 
-A NumPy implementation of REINFORCE for Tic-Tac-Toe. Train against a random opponent, evaluate a saved model, or play it yourself in a browser viewer with terminal input.
+A NumPy implementation of REINFORCE for Tic-Tac-Toe (currently). Train against a random opponent, evaluate a saved model, or play it yourself in a browser viewer with terminal input.
 
 ## Quick start
 
