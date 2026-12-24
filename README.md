@@ -41,3 +41,5 @@ Enter your moves in the terminal. The current learned policy can pick an occupie
 - [Roadmap](docs/roadmap.md) lists the next checks and proposed changes.
 
 Run `./tasks.sh help` for the full command list.
+
+[![CI](https://github.com/Ishan1923/TurnTrace/actions/workflows/ci.yml/badge.svg)](https://github.com/Ishan1923/TurnTrace/actions/workflows/ci.yml)
