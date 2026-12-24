@@ -17,3 +17,7 @@ dist/
 /report/
 /configs/*
 !/configs/default.toml
+
+!/configs/default.toml
+!/configs/search.toml
+!/configs/smoke_test.toml
