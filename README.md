@@ -27,6 +27,10 @@ Start the viewer with `./tasks.sh api` and open [localhost port 8000](http://127
 
 Enter your moves in the terminal. The current learned policy can pick an occupied square, which ends the game. Use `train-viz` to watch a new run as it trains.
 
+## Demo recordings
+
+[Download the six Turntrace demo recordings](https://github.com/Ishan1923/TurnTrace/releases/tag/v0.1.0).
+
 ## Developer guides
 
 - [Architecture](docs/architecture.md) covers modules, data flow and extension points.
