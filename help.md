@@ -1,4 +1,4 @@
-# Writing experiment configs
+# Turntrace · Writing experiment configs
 
 Copy [template.toml](template.toml) into a local config directory. Run these commands from the repository root after installing dependencies with `./tasks.sh sync`.
 

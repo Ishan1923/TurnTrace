@@ -1,4 +1,4 @@
-# Architecture
+# Turntrace · Architecture
 
 The project separates game rules, policy learning, experiment execution and display. All paths below refer to the repository root.
 

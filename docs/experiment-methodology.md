@@ -1,8 +1,8 @@
-# Experiment methodology
+# Turntrace · Experiment methodology
 
 ## Run and replay
 
-Use a standalone training TOML such as [the default config](../configs/default.toml). Search plans use a different schema. For fast checks, use [the smoke config](../configs/smoke_test.toml).
+Copy the [training template](../template.toml) to `configs/default.toml`. The [configuration guide](../help.md) explains how to create a shorter smoke run and why search plans use a different schema.
 
 ```sh
 ./tasks.sh train runs/demo configs/default.toml --seed 42

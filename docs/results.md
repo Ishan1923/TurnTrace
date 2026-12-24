@@ -1,4 +1,4 @@
-# Results
+# Turntrace · Results
 
 All measured results below are for Tic-Tac-Toe against random opponents. The trained policies were unmasked.
 
