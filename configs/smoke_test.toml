@@ -1,0 +1,17 @@
+version = 1
+environment = "tic_tac_toe"
+opponent = "random"
+algorithm = "reinforce"
+model = "mlp"
+dimensions = [9, 32, 64, 64, 64, 16, 9]
+activations = ["relu", "relu", "relu", "relu", "relu", "linear"]
+seed = 42
+episodes = 10
+learning_rate = 0.001
+gamma = 1.0
+evaluation_seeds = [1001]
+evaluation_episodes = 5
+evaluation_interval = 0
+evaluate_before = true
+evaluate_after = true
+checkpoint_interval = 5

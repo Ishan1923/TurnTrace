@@ -1,0 +1,33 @@
+# Start with ./tasks.sh search dry-run configs/search.toml
+base = "default.toml"
+method = "grid"
+# For a reproducible subset, switch method to "random" and uncomment both.
+# samples = 2
+# search_seed = 719
+train_seeds = [42, 43, 44]
+validation_seeds = [1001, 1002]
+heldout_seeds = [9001, 9002]
+evaluation_games = 100
+# Cumulative budgets. Omit both fields for full-length runs without pruning.
+stages = [1000, 10000]
+reduction = 2
+workers = 1
+reference = { win = 1, loss = -1, draw = 0.1, illegal = -4 }
+
+[space]
+learning_rate = [0.0005, 0.001]
+gamma = [1.0]
+rewards = [
+  { win = 1, loss = -1, draw = 0.1, illegal = -4 },
+  { win = 2, loss = -1, draw = 1, illegal = -0.5 },
+]
+activations = [["relu", "relu", "relu", "relu", "relu", "linear"]]
+optimizer = ["sgd"]
+entropy_coefficient = [0.0]
+
+# Optional matched repeats. Uncomment the whole table in a copy of this file.
+# [promotion]
+# extra_seeds = [45, 46]
+# margin = 0.05
+# seeds_per_stage = 1
+# max_extra_games = 25200
