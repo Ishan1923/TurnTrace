@@ -21,3 +21,4 @@ dist/
 !/configs/default.toml
 !/configs/search.toml
 !/configs/smoke_test.toml
+!/configs/reward-study.toml
