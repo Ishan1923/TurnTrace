@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 820" width="880" height="820" font-family="sans-serif" font-size="14" fill="#153756"><rect width="880" height="820" fill="white"/>
+<text x="32" y="36" font-size="23" font-weight="700" text-anchor="start">Win reward +10   /   Three matched training seeds</text>
+<rect x="42" y="60" height="5" width="24" fill="#153756"/>
+<text x="73" y="68" font-size="14" font-weight="700" text-anchor="start">Control</text>
+<rect x="207" y="60" height="5" width="24" fill="#da7825"/>
+<text x="238" y="68" font-size="14" font-weight="700" text-anchor="start">Illegal -4</text>
+<rect x="372" y="60" height="5" width="24" fill="#ac2547"/>
+<text x="403" y="68" font-size="14" font-weight="700" text-anchor="start">Illegal -10</text>
+<rect x="537" y="60" height="5" width="24" fill="#007b70"/>
+<text x="568" y="68" font-size="14" font-weight="700" text-anchor="start">Draw +5</text>
+<rect x="702" y="60" height="5" width="24" fill="#7755ac"/>
+<text x="733" y="68" font-size="14" font-weight="700" text-anchor="start">Draw +10</text>
+<text x="32" y="103" font-size="17" font-weight="700" text-anchor="start">Greedy validation win rate (%)</text>
+<path d="M83 280.0H835" stroke="#d1dce4"/>
+<text x="72" y="285.0" font-size="14" font-weight="400" text-anchor="end">0</text>
+<path d="M83 228.33333333333331H835" stroke="#d1dce4"/>
+<text x="72" y="233.33333333333331" font-size="14" font-weight="400" text-anchor="end">20</text>
+<path d="M83 176.66666666666666H835" stroke="#d1dce4"/>
+<text x="72" y="181.66666666666666" font-size="14" font-weight="400" text-anchor="end">40</text>
+<path d="M83 125.0H835" stroke="#d1dce4"/>
+<text x="72" y="130.0" font-size="14" font-weight="400" text-anchor="end">60</text>
+<polyline points="83,155.14 166,155.14 249,155.14 332,178.39 415,153.42 498,155.14 581,155.14 664,155.14 747,155.14 830,155.14" stroke="#153756" fill="none" stroke-width="3.4"/>
+<polyline points="83,237.81 166,192.60 249,238.67 332,238.67 415,238.67 498,236.94 581,236.94 664,236.94 747,236.94 830,236.94" stroke="#da7825" fill="none" stroke-width="2.4"/>
+<polyline points="83,273.97 166,224.03 249,242.97 332,254.60 415,242.97 498,242.97 581,242.97 664,242.97 747,242.97 830,242.97" stroke="#ac2547" fill="none" stroke-width="2.4"/>
+<polyline points="83,198.19 166,183.12 249,186.14 332,156.00 415,158.15 498,158.15 581,158.15 664,158.15 747,161.17 830,159.01" stroke="#007b70" fill="none" stroke-width="2.4"/>
+<polyline points="83,162.46 166,164.18 249,164.18 332,162.89 415,156.00 498,159.44 581,156.00 664,156.00 747,156.00 830,156.00" stroke="#7755ac" fill="none" stroke-width="2.4"/>
+<text x="83" y="301" font-size="14" font-weight="400" text-anchor="middle">1k</text>
+<text x="166" y="301" font-size="14" font-weight="400" text-anchor="middle">2k</text>
+<text x="249" y="301" font-size="14" font-weight="400" text-anchor="middle">3k</text>
+<text x="332" y="301" font-size="14" font-weight="400" text-anchor="middle">4k</text>
+<text x="415" y="301" font-size="14" font-weight="400" text-anchor="middle">5k</text>
+<text x="498" y="301" font-size="14" font-weight="400" text-anchor="middle">6k</text>
+<text x="581" y="301" font-size="14" font-weight="400" text-anchor="middle">7k</text>
+<text x="664" y="301" font-size="14" font-weight="400" text-anchor="middle">8k</text>
+<text x="747" y="301" font-size="14" font-weight="400" text-anchor="middle">9k</text>
+<text x="830" y="301" font-size="14" font-weight="400" text-anchor="middle">10k</text>
+<text x="32" y="333" font-size="17" font-weight="700" text-anchor="start">Mean gradient norm per 1,000 training episodes (log scale)</text>
+<path d="M83 510.0H835" stroke="#d1dce4"/>
+<text x="72" y="515.0" font-size="14" font-weight="400" text-anchor="end">0.001</text>
+<path d="M83 479.0H835" stroke="#d1dce4"/>
+<text x="72" y="484.0" font-size="14" font-weight="400" text-anchor="end">0.01</text>
+<path d="M83 448.0H835" stroke="#d1dce4"/>
+<text x="72" y="453.0" font-size="14" font-weight="400" text-anchor="end">0.1</text>
+<path d="M83 417.0H835" stroke="#d1dce4"/>
+<text x="72" y="422.0" font-size="14" font-weight="400" text-anchor="end">1</text>
+<path d="M83 386.0H835" stroke="#d1dce4"/>
+<text x="72" y="391.0" font-size="14" font-weight="400" text-anchor="end">10</text>
+<path d="M83 355.0H835" stroke="#d1dce4"/>
+<text x="72" y="360.0" font-size="14" font-weight="400" text-anchor="end">100</text>
+<polyline points="83,374.83 166,392.08 249,394.09 332,392.67 415,392.39 498,399.28 581,404.82 664,405.69 747,406.42 830,401.96" stroke="#153756" fill="none" stroke-width="3.4"/>
+<polyline points="83,367.21 166,371.87 249,387.88 332,396.75 415,402.22 498,411.97 581,403.93 664,405.15 747,418.84 830,417.50" stroke="#da7825" fill="none" stroke-width="2.4"/>
+<polyline points="83,357.26 166,366.86 249,378.00 332,383.21 415,397.66 498,407.00 581,473.49 664,476.22 747,477.08 830,476.55" stroke="#ac2547" fill="none" stroke-width="2.4"/>
+<polyline points="83,376.87 166,380.44 249,384.50 332,382.16 415,390.39 498,395.64 581,399.69 664,402.01 747,398.96 830,396.74" stroke="#007b70" fill="none" stroke-width="2.4"/>
+<polyline points="83,376.75 166,376.41 249,391.14 332,393.61 415,391.66 498,395.38 581,398.61 664,399.04 747,402.89 830,400.17" stroke="#7755ac" fill="none" stroke-width="2.4"/>
+<text x="83" y="531" font-size="14" font-weight="400" text-anchor="middle">1k</text>
+<text x="166" y="531" font-size="14" font-weight="400" text-anchor="middle">2k</text>
+<text x="249" y="531" font-size="14" font-weight="400" text-anchor="middle">3k</text>
+<text x="332" y="531" font-size="14" font-weight="400" text-anchor="middle">4k</text>
+<text x="415" y="531" font-size="14" font-weight="400" text-anchor="middle">5k</text>
+<text x="498" y="531" font-size="14" font-weight="400" text-anchor="middle">6k</text>
+<text x="581" y="531" font-size="14" font-weight="400" text-anchor="middle">7k</text>
+<text x="664" y="531" font-size="14" font-weight="400" text-anchor="middle">8k</text>
+<text x="747" y="531" font-size="14" font-weight="400" text-anchor="middle">9k</text>
+<text x="830" y="531" font-size="14" font-weight="400" text-anchor="middle">10k</text>
+<text x="32" y="563" font-size="17" font-weight="700" text-anchor="start">Seeds with 100% illegal validation games</text>
+<path d="M83 740.0H835" stroke="#d1dce4"/>
+<text x="72" y="745.0" font-size="14" font-weight="400" text-anchor="end">0</text>
+<path d="M83 688.3333333333334H835" stroke="#d1dce4"/>
+<text x="72" y="693.3333333333334" font-size="14" font-weight="400" text-anchor="end">1</text>
+<path d="M83 636.6666666666666H835" stroke="#d1dce4"/>
+<text x="72" y="641.6666666666666" font-size="14" font-weight="400" text-anchor="end">2</text>
+<path d="M83 585.0H835" stroke="#d1dce4"/>
+<text x="72" y="590.0" font-size="14" font-weight="400" text-anchor="end">3</text>
+<circle cx="63" cy="740.0" r="4" fill="#153756"/>
+<circle cx="146" cy="740.0" r="4" fill="#153756"/>
+<circle cx="229" cy="740.0" r="4" fill="#153756"/>
+<circle cx="312" cy="740.0" r="4" fill="#153756"/>
+<circle cx="395" cy="740.0" r="4" fill="#153756"/>
+<circle cx="478" cy="740.0" r="4" fill="#153756"/>
+<circle cx="561" cy="740.0" r="4" fill="#153756"/>
+<circle cx="644" cy="740.0" r="4" fill="#153756"/>
+<circle cx="727" cy="740.0" r="4" fill="#153756"/>
+<circle cx="810" cy="740.0" r="4" fill="#153756"/>
+<circle cx="73" cy="688.3333333333334" r="4" fill="#da7825"/>
+<circle cx="156" cy="688.3333333333334" r="4" fill="#da7825"/>
+<circle cx="239" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="322" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="405" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="488" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="571" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="654" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="737" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="820" cy="636.6666666666666" r="4" fill="#da7825"/>
+<circle cx="83" cy="688.3333333333334" r="4" fill="#ac2547"/>
+<circle cx="166" cy="688.3333333333334" r="4" fill="#ac2547"/>
+<circle cx="249" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="332" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="415" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="498" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="581" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="664" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="747" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="830" cy="636.6666666666666" r="4" fill="#ac2547"/>
+<circle cx="93" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="176" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="259" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="342" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="425" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="508" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="591" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="674" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="757" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="840" cy="740.0" r="4" fill="#007b70"/>
+<circle cx="103" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="186" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="269" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="352" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="435" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="518" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="601" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="684" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="767" cy="740.0" r="4" fill="#7755ac"/>
+<circle cx="850" cy="740.0" r="4" fill="#7755ac"/>
+<text x="83" y="761" font-size="14" font-weight="400" text-anchor="middle">1k</text>
+<text x="166" y="761" font-size="14" font-weight="400" text-anchor="middle">2k</text>
+<text x="249" y="761" font-size="14" font-weight="400" text-anchor="middle">3k</text>
+<text x="332" y="761" font-size="14" font-weight="400" text-anchor="middle">4k</text>
+<text x="415" y="761" font-size="14" font-weight="400" text-anchor="middle">5k</text>
+<text x="498" y="761" font-size="14" font-weight="400" text-anchor="middle">6k</text>
+<text x="581" y="761" font-size="14" font-weight="400" text-anchor="middle">7k</text>
+<text x="664" y="761" font-size="14" font-weight="400" text-anchor="middle">8k</text>
+<text x="747" y="761" font-size="14" font-weight="400" text-anchor="middle">9k</text>
+<text x="830" y="761" font-size="14" font-weight="400" text-anchor="middle">10k</text>
+<text x="442" y="801" font-size="14" font-weight="700" text-anchor="middle">Training episodes per seed</text>
+</svg>

@@ -12,3 +12,8 @@ __pycache__/
 *.key
 build/
 dist/
+
+/runs/
+/report/
+/configs/*
+!/configs/default.toml
