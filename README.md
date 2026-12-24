@@ -1,5 +1,7 @@
 # TurnTrace
 
+[![CI](https://github.com/Ishan1923/TurnTrace/actions/workflows/ci.yml/badge.svg)](https://github.com/Ishan1923/TurnTrace/actions/workflows/ci.yml)
+
 *Train, replay, and inspect reinforcement learning agents from scratch.*
 
 A NumPy implementation of REINFORCE for Tic-Tac-Toe (currently). Train against a random opponent, evaluate a saved model, or play it yourself in a browser viewer with terminal input.
@@ -41,5 +43,3 @@ Enter your moves in the terminal. The current learned policy can pick an occupie
 - [Roadmap](docs/roadmap.md) lists the next checks and proposed changes.
 
 Run `./tasks.sh help` for the full command list.
-
-[![CI](https://github.com/Ishan1923/TurnTrace/actions/workflows/ci.yml/badge.svg)](https://github.com/Ishan1923/TurnTrace/actions/workflows/ci.yml)
