@@ -4,6 +4,8 @@
 
 A NumPy implementation of REINFORCE for Tic-Tac-Toe (currently). Train against a random opponent, evaluate a saved model, or play it yourself in a browser viewer with terminal input.
 
+TurnTrace is a modular reinforcement learning platform for training, evaluation and reproducible experimentation. It currently supports a NumPy-based REINFORCE implementation, with Tic-Tac-Toe as its initial environment.
+
 ## Quick start
 
 Use Python 3.15.2 and uv 0.13.7. Run commands from the repository root.
